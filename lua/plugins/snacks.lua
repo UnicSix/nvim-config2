@@ -4,7 +4,7 @@ return {
     lazy = false,
     ---@type snacks.Config
     opts = {
-        bigfile = { enabled = true },
+        bigfile = { enabled = false },
         dashboard = {
             enabled = false,
             sections = {
@@ -25,13 +25,13 @@ return {
         indent = { enabled = false },
         input = { enabled = true },
         notifier = {
-            enabled = true,
+            enabled = false,
             timeout = 3000,
         },
-        quickfile = { enabled = true },
+        quickfile = { enabled = false },
         scope = { enabled = true },
         scroll = { enabled = false },
-        statuscolumn = { enabled = true },
+        statuscolumn = { enabled = false },
         words = { enabled = true },
         styles = {
             notification = {

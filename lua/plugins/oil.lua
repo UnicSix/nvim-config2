@@ -129,7 +129,7 @@ return{  -- oil.nvim file explorer
           max_height = 30,
           border = "rounded",
           win_options = {
-            winblend = 1,
+            winblend = 0,
           },
           -- preview_split: Split direction: "auto", "left", "right", "above", "below".
           preview_split = "auto",

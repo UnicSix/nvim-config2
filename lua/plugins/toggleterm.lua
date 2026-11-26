@@ -7,7 +7,7 @@ return {
             direction = 'vertical',
             open_mapping = [[<c-t]],
             shade_filetype = {},
-            -- highlights = require("rose-pine.plugins.toggleterm")
+            highlights = require("rose-pine.plugins.toggleterm")
         })
         vim.keymap.set('n', '<C-p>', ':ToggleTerm direction=vertical size=60<CR>',
             { noremap = true })

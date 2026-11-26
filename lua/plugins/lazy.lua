@@ -24,12 +24,7 @@ require("lazy").setup({
     require("plugins.trouble"),
     require("plugins.toggleterm"),
     require("plugins.smart_split"),
-    {
-        'paulo-granthon/hyper.nvim',
-        config = function()
-            require('hyper').load()
-        end
-    },
+    { "rose-pine/neovim", name = "rose-pine" },
     {
         'm4xshen/autoclose.nvim',
         config = function()
@@ -38,6 +33,15 @@ require("lazy").setup({
     },
     {
         'nyoom-engineering/oxocarbon.nvim',
+    },
+    {
+        "dgox16/oldworld.nvim",
+        lazy = false,
+    },
+    {
+        "HiPhish/rainbow-delimiters.nvim",
+        event = "BufNew",
+        lazy = true,
     },
     {
         'alexghergh/nvim-tmux-navigation',
@@ -58,5 +62,5 @@ require("lazy").setup({
                 desc = "Buffer Local Keymaps (which-key)",
             },
         },
-    }
+    },
 })
