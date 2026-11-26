@@ -30,13 +30,14 @@ vim.opt.autoindent = true
 vim.opt.smartindent = true
 
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "cpp", "c", "h", "hpp" },
+  pattern = { "cpp", "c" },
   callback = function()
     vim.opt_local.autoindent = true
     vim.opt_local.smartindent = true
-    vim.opt_local.tabstop = 2
-    vim.opt_local.shiftwidth = 2
+    vim.opt_local.tabstop = 4
+    vim.opt_local.shiftwidth = 4
     vim.opt_local.expandtab = true
+    vim.treesitter.start()
   end,
 })
 vim.api.nvim_create_autocmd("FileType", {
@@ -78,18 +79,18 @@ vim.cmd([[
         autocmd!
         autocmd BufNewFile,BufRead *.vert set filetype=glsl
         autocmd BufNewFile,BufRead *.frag set filetype=glsl
-        autocmd BufNewFile,BufRead *.gemo set filetype=glsl
+        autocmd BufNewFile,BufRead *.geom set filetype=glsl
         autocmd BufNewFile,BufRead *.tesc set filetype=glsl
         autocmd BufNewFile,BufRead *.tese set filetype=glsl
         autocmd BufNewFile,BufRead *.comp set filetype=glsl
     augroup END
 ]])
 vim.cmd([[
-    augroup glsl_filetype
+    augroup hlsl_filetype
         autocmd!
         autocmd BufNewFile,BufRead *.vert.hlsl set filetype=hlsl
         autocmd BufNewFile,BufRead *.frag.hlsl set filetype=hlsl
-        autocmd BufNewFile,BufRead *.gemo.hlsl set filetype=hlsl
+        autocmd BufNewFile,BufRead *.geom.hlsl set filetype=hlsl
         autocmd BufNewFile,BufRead *.tesc.hlsl set filetype=hlsl
         autocmd BufNewFile,BufRead *.tese.hlsl set filetype=hlsl
         autocmd BufNewFile,BufRead *.comp.hlsl set filetype=hlsl
@@ -99,5 +100,17 @@ vim.api.nvim_create_autocmd("FileType", {
   pattern = "odin",
   callback = function()
     vim.treesitter.start()
+  end,
+})
+
+vim.api.nvim_create_autocmd("BufReadPre", {
+  callback = function(ev)
+    local f = vim.uv.fs_stat(ev.match)
+    if f and f.size > 512 * 1024 then
+      vim.opt_local.wrap = false
+      vim.opt_local.list = false
+      vim.opt_local.synmaxcol = 200
+      vim.opt_local.foldmethod = "manual"
+    end
   end,
 })
