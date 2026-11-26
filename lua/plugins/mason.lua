@@ -12,10 +12,10 @@ return {
     config = function()
         require("mason").setup()
 
-        vim.lsp.config["clangd"] = {
-            cmd = { "clangd" },
-            filetypes = { "c", "cpp", "h", "hpp", "cc" },
-            root_markers = { ".clangd", ".git" },
+        vim.lsp.config["clice"] = {
+            cmd = { "clice", "serve" },
+            filetypes = { "c", "cpp" },
+            root_markers = { ".clangd", },
         }
         vim.lsp.config["lua_ls"] = {
             settings = {
@@ -30,7 +30,7 @@ return {
             }
         }
 
-        vim.lsp.enable("clangd")
+        vim.lsp.enable("clice")
         vim.lsp.enable("lua_ls")
     end,
 }
